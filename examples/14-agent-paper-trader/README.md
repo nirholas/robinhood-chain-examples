@@ -11,7 +11,7 @@ loop end to end; swapping in real execution later (`executeSwap`, from example
 
 ## Prerequisites
 
-- Node ≥ 20. No wallet, no key, no funds — this never sends a transaction.
+- Node `^22.20.0 || >=24.5.0`. No wallet, no key, no funds, this never sends a transaction.
 
 ## Run
 

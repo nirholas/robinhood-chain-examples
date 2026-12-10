@@ -15,7 +15,7 @@ struct deadline) vs. mainnet's `SwapRouter02` (deadline via `multicall`).
 
 ## Prerequisites
 
-- Node ≥ 20 for the quote.
+- Node `^22.20.0 || >=24.5.0` for the quote.
 - To execute: a testnet key in `ROBINHOOD_CHAIN_PRIVATE_KEY` funded with testnet
   ETH from the [faucet](https://faucet.testnet.chain.robinhood.com/).
 

@@ -11,7 +11,7 @@ real time. Reads only.
 
 ## Prerequisites
 
-- Node ≥ 20. No wallet or key. See [example 02](../02-stock-price-sdk) for the
+- Node `^22.20.0 || >=24.5.0`. No wallet or key. See [example 02](../02-stock-price-sdk) for the
   local `hoodchain` install note.
 
 ## Run

@@ -4,7 +4,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Agent paper trader · Robinhood Chain Examples</title>
-    <meta name="description" content="Strategy loop, simulated" />
+    <meta name="description" content="Agent paper trader: Strategy loop, simulated. A runnable Robinhood Chain example from the robinhood-chain-examples gallery." />
+    <link rel="canonical" href="https://nirholas.github.io/robinhood-chain-examples/examples/14-agent-paper-trader/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Robinhood Chain Examples" />
+    <meta property="og:title" content="Agent paper trader · Robinhood Chain Examples" />
+    <meta property="og:description" content="Agent paper trader: Strategy loop, simulated. A runnable Robinhood Chain example from the robinhood-chain-examples gallery." />
+    <meta property="og:url" content="https://nirholas.github.io/robinhood-chain-examples/examples/14-agent-paper-trader/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Agent paper trader · Robinhood Chain Examples" />
+    <meta name="twitter:description" content="Agent paper trader: Strategy loop, simulated. A runnable Robinhood Chain example from the robinhood-chain-examples gallery." />
     <link rel="stylesheet" href="../style.css" />
     <link rel="stylesheet" href="../hljs-theme.css" />
   </head>
@@ -23,7 +32,7 @@ loop end to end; swapping in real execution later (<code>executeSwap</code>, fro
 04) is a few lines, not a rewrite.</p>
 <h2>Prerequisites</h2>
 <ul>
-<li>Node ≥ 20. No wallet, no key, no funds — this never sends a transaction.</li>
+<li>Node <code>^22.20.0 || &gt;=24.5.0</code>. No wallet, no key, no funds, this never sends a transaction.</li>
 </ul>
 <h2>Run</h2>
 <pre><code class="hljs language-bash">npm install &amp;&amp; npm install ../../../robinhood-chain-sdk

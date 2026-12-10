@@ -1,31 +1,19 @@
-# 11 · MCP agent session — blocked on siblings
+# 11 · MCP agent session (not written yet)
 
-**Status: not built.** This example is supposed to be a scripted MCP client
-driving `hood-mcp` tools (quote, portfolio, launches, swap exposed as MCP tool
-calls for an LLM agent). `hood-mcp` doesn't exist yet in the `robinhood/`
-workspace — see the root README's SDK feedback for the full picture.
+**Status: placeholder.** This folder has no code. The example is meant to be a scripted MCP
+client that drives Robinhood Chain tools the way an LLM agent host would.
 
-## What's missing
+## Package it would use
 
-**`hood-mcp`** — an MCP server wrapping `hoodchain` (prompt 06 in
-`prompts/robinhood-chain/`), exposing tools like `get_stock_quote`,
-`get_portfolio`, `get_recent_launches`, `quote_swap` to any MCP-speaking
-agent host (Claude Code, Claude Desktop, etc.) — the same pattern three.ws's
-own `3d-agent-local` MCP server uses for its tools.
+[`hood-mcp`](https://github.com/nirholas/robinhood-chain-mcp) 0.1.1 is on npm (checked
+2026-12-10). Its `hood-mcp` bin is a read-only data server (Stock Token quotes,
+multiplier-correct portfolios, memecoin launches, chain stats) and its `hood-mcp-trading`
+bin is a separate, opt-in trading server. Launch the trading one with
+`npx -y -p hood-mcp hood-mcp-trading`.
 
-## What this example will do once it exists
+## Planned shape
 
-A minimal Node script using `@modelcontextprotocol/sdk`'s client to connect to
-a locally-spawned `hood-mcp` server over stdio, list its tools, and call
-`get_stock_quote` for a symbol — printing the same kind of output as
-[example 02](../02-stock-price-sdk), but routed through MCP instead of a
-direct SDK import.
-
-## Owner action
-
-Build `hood-mcp` (prompt 06), then this example becomes a ~30-line MCP client
-script — no further action needed from this repo until then.
-
----
-
-Built by [nirholas](https://x.com/nichxbt) · [three.ws](https://three.ws)
+A short Node script using `@modelcontextprotocol/sdk`'s client to spawn `hood-mcp` over
+stdio, list its tools, and call a quote tool, printing the same kind of output as
+[example 02](../02-stock-price-sdk) but routed through MCP. Take the tool names from the
+`hood-mcp` README rather than from this note.

@@ -12,7 +12,7 @@ loading / error / empty states.
 
 ## Prerequisites
 
-- A browser. Node ≥ 20 only if you want the convenience `npm start` server.
+- A browser. Node `^22.20.0 || >=24.5.0` only if you want the convenience `npm start` server.
 
 ## Run
 

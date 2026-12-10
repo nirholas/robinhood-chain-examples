@@ -1,32 +1,17 @@
-# 10 · Sell your API with x402 — blocked on siblings
+# 10 · Sell your API with x402 (not written yet)
 
-**Status: not built.** This example is supposed to be a ~20-line paid
-endpoint using `hood402` middleware. That package doesn't exist yet in the
-`robinhood/` workspace — see [example 09](../09-x402-paid-api-call) for the
-same gap on the client side, and the root README's SDK feedback for the full
-picture of what's shipped vs. pending.
+**Status: placeholder.** This folder has no code. The example is meant to be a short paid
+endpoint that charges per call with x402 middleware.
 
-## What's missing
+## Package it would use
 
-**`hood402`** — the Wave-2 payment package (prompt 05 in
-`prompts/robinhood-chain/`). This example needs its server-side middleware:
-something like
+[`hood402`](https://github.com/nirholas/robinhood-chain-x402) 0.1.1 is on npm (checked
+2026-12-10). It describes itself as an x402 payment rail for USDG on Robinhood Chain
+(chain 4663) with spec-conformant `exact`/EIP-3009 server middleware, a client fetch wrapper and
+a self-hostable facilitator. See [example 09](../09-x402-paid-api-call) for the client side.
 
-```js
-import { hood402 } from 'hood402'
-app.get('/quote/:symbol', hood402({ priceUsdg: '0.01' }), async (req, res) => {
-  res.json(await getQuote(hood, req.params.symbol))
-})
-```
+## Planned shape
 
-wrapping any Express/Fastify/Hono route in a USDG-denominated x402 paywall.
-
-## Owner action
-
-Build `hood402` (prompt 05), then this example becomes a real deployable
-endpoint (Cloud Run, matching this campaign's existing serverless pattern) —
-no further action needed from this repo until then.
-
----
-
-Built by [nirholas](https://x.com/nichxbt) · [three.ws](https://three.ws)
+An HTTP route wrapped in a USDG paywall, returning a `hoodchain` quote once the payment
+verifies. Read the `hood402` README for the real middleware API before writing it; this repo
+does not pin an import or option names yet.

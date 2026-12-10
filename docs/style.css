@@ -34,7 +34,7 @@ h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.02em; background: line
 .badge.Beginner { background: rgba(33,212,168,0.15); color: var(--accent-b); }
 .badge.Intermediate { background: rgba(109,94,252,0.18); color: #b3a8ff; }
 .badge.Advanced { background: rgba(255,90,122,0.15); color: #ff9db1; }
-.badge.blocked { background: rgba(139,144,160,0.15); color: var(--muted); }
+.badge.needs { background: rgba(139,144,160,0.15); color: var(--muted); }
 table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 13px; }
 th, td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; }
 th { background: var(--panel); color: var(--muted); font-weight: 600; font-size: 12px; }

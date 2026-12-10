@@ -1,6 +1,6 @@
 /**
  * Build-time docs generator. Renders every example's README.md to static
- * HTML with syntax highlighting (marked + highlight.js, both server-side —
+ * HTML with syntax highlighting (marked + highlight.js, both server-side,
  * no client-side markdown fetching), builds the gallery landing page from
  * the shared manifest, and copies example 07's self-contained page into
  * docs/ so it runs live, embedded, on GitHub Pages.
@@ -30,13 +30,39 @@ const marked = new Marked(
   }),
 )
 
-const page = ({ title, description, active, body }) => `<!doctype html>
+const SITE = 'https://nirholas.github.io/robinhood-chain-examples/'
+
+const homeJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Robinhood Chain Examples',
+  description: 'Runnable examples for Robinhood Chain: viem and hoodchain Stock Token price reads, portfolio valuation, Uniswap v3 swaps, launchpad and sequencer firehose watchers, a React dashboard, a Telegram bot and a paper trader.',
+  url: SITE,
+  codeRepository: 'https://github.com/nirholas/robinhood-chain-examples',
+  author: { '@type': 'Person', name: 'nirholas', url: 'https://github.com/nirholas' },
+  hasPart: EXAMPLES.map((ex) => ({ '@type': 'SoftwareSourceCode', name: ex.title, description: ex.concept, url: `${SITE}examples/${ex.id}/`, programmingLanguage: 'JavaScript' })),
+}
+
+const page = ({ title, description, active, body, path = '' }) => {
+  const fullTitle = active === 'home' ? title : `${title} · Robinhood Chain Examples`
+  const url = SITE + path
+  const jsonLd = active === 'home' ? `\n    <script type="application/ld+json">${JSON.stringify(homeJsonLd)}</script>` : ''
+  return `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>${title} · Robinhood Chain Examples</title>
+    <title>${fullTitle}</title>
     <meta name="description" content="${description}" />
+    <link rel="canonical" href="${url}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Robinhood Chain Examples" />
+    <meta property="og:title" content="${fullTitle}" />
+    <meta property="og:description" content="${description}" />
+    <meta property="og:url" content="${url}" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="${fullTitle}" />
+    <meta name="twitter:description" content="${description}" />${jsonLd}
     <link rel="stylesheet" href="${active === 'home' ? '' : '../'}style.css" />
     <link rel="stylesheet" href="${active === 'home' ? '' : '../'}hljs-theme.css" />
   </head>
@@ -54,6 +80,7 @@ const page = ({ title, description, active, body }) => `<!doctype html>
   </body>
 </html>
 `
+}
 
 async function buildStyle() {
   const css = `
@@ -93,7 +120,7 @@ h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.02em; background: line
 .badge.Beginner { background: rgba(33,212,168,0.15); color: var(--accent-b); }
 .badge.Intermediate { background: rgba(109,94,252,0.18); color: #b3a8ff; }
 .badge.Advanced { background: rgba(255,90,122,0.15); color: #ff9db1; }
-.badge.blocked { background: rgba(139,144,160,0.15); color: var(--muted); }
+.badge.needs { background: rgba(139,144,160,0.15); color: var(--muted); }
 table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 13px; }
 th, td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; }
 th { background: var(--panel); color: var(--muted); font-weight: 600; font-size: 12px; }
@@ -125,16 +152,16 @@ async function buildExamplePage(ex) {
   await mkdir(join(docsDir, 'examples', ex.id), { recursive: true })
   await writeFile(
     join(docsDir, 'examples', ex.id, 'index.html'),
-    page({ title: ex.title, description: ex.concept, active: 'example', body }),
+    page({ title: ex.title, description: `${ex.title}: ${ex.concept}. A runnable Robinhood Chain example from the robinhood-chain-examples gallery.`, active: 'example', body, path: `examples/${ex.id}/` }),
   )
 }
 
 async function buildGallery() {
   const cards = EXAMPLES.map((ex, i) => {
     const num = String(i + 1).padStart(2, '0')
-    const badge = ex.blocked ? '<span class="badge blocked">blocked</span>' : `<span class="badge ${ex.difficulty}">${ex.difficulty}</span>`
-    const proves = ex.blocked
-      ? `Blocked on: <code>${ex.blocked}</code> (not built yet — see the README for the gap).`
+    const badge = ex.needs ? '<span class="badge needs">not written yet</span>' : `<span class="badge ${ex.difficulty}">${ex.difficulty}</span>`
+    const proves = ex.needs
+      ? `Not written yet. Will use <code>${ex.needs}</code> (published on npm). See the README for the plan.`
       : ex.proves
     return `<a class="card" href="examples/${ex.id}/index.html">
       <div class="num">${num}</div>
@@ -147,13 +174,13 @@ async function buildGallery() {
 
   const body = `
 <h1>Robinhood Chain Examples</h1>
-<p class="hero-sub">14 small, runnable projects for Robinhood Chain (mainnet 4663 / testnet 46630) —
+<p class="hero-sub">10 runnable projects (plus 4 planned) for Robinhood Chain (mainnet 4663, testnet 46630),
 from a raw viem read to a live dashboard, a Telegram bot, and a paper trader. Every read below is real.</p>
 
 <div class="embed-frame">
   <iframe src="embed/07-live-price-webpage.html" title="Live Robinhood Chain Stock Token prices" loading="lazy"></iframe>
   <div class="embed-label">
-    <span>Example 07, running live — client-side JSON-RPC, no backend.</span>
+    <span>Example 07, running live: client-side JSON-RPC, no backend.</span>
     <a href="examples/07-live-price-webpage/index.html">How it works →</a>
   </div>
 </div>
@@ -165,10 +192,10 @@ from a raw viem read to a live dashboard, a Telegram bot, and a paper trader. Ev
     <tr><td>Read one price, no dependency</td><td><code>viem</code> only</td><td>Example 01</td></tr>
     <tr><td>Read prices / portfolios in a Node script</td><td><code>hoodchain</code></td><td>Examples 02, 03</td></tr>
     <tr><td>Ship a static page with live prices</td><td><code>hoodchain</code>-derived raw RPC (no build step)</td><td>Example 07</td></tr>
-    <tr><td>Build a React app</td><td><code>hoodchain</code> + a local hook (hoodkit not shipped yet)</td><td>Example 08</td></tr>
+    <tr><td>Build a React app</td><td><code>hoodchain</code> + a local hook (or <code>hoodkit</code>, which is on npm)</td><td>Example 08</td></tr>
     <tr><td>Trade or launch on-chain</td><td><code>hoodchain</code>'s <code>swap</code> / <code>launchpads</code> modules</td><td>Examples 04, 05, 14</td></tr>
-    <tr><td>Charge or pay for an API call</td><td><code>hood402</code> (not shipped yet)</td><td>Examples 09, 10</td></tr>
-    <tr><td>Give an LLM agent chain tools</td><td><code>hood-mcp</code> (not shipped yet)</td><td>Example 11</td></tr>
+    <tr><td>Charge or pay for an API call</td><td><code>hood402</code> (on npm, examples not written yet)</td><td>Examples 09, 10</td></tr>
+    <tr><td>Give an LLM agent chain tools</td><td><code>hood-mcp</code> (on npm, example not written yet)</td><td>Example 11</td></tr>
   </tbody>
 </table>
 
@@ -177,7 +204,7 @@ from a raw viem read to a live dashboard, a Telegram bot, and a paper trader. Ev
 ${cards}
 </div>
 `
-  await writeFile(join(docsDir, 'index.html'), page({ title: 'Gallery', description: 'Runnable Robinhood Chain examples, from a raw viem read to a live dashboard.', active: 'home', body }))
+  await writeFile(join(docsDir, 'index.html'), page({ title: 'Robinhood Chain Examples: runnable viem and hoodchain projects', description: homeJsonLd.description, active: 'home', body }))
 }
 
 async function copyEmbeds() {
@@ -191,4 +218,9 @@ await buildHljsTheme()
 await copyEmbeds()
 await Promise.all(EXAMPLES.map(buildExamplePage))
 await buildGallery()
+await cp(join(root, 'llms.txt'), join(docsDir, 'llms.txt'))
+await writeFile(
+  join(docsDir, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[SITE, ...EXAMPLES.map((ex) => `${SITE}examples/${ex.id}/`)].map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`,
+)
 console.log(`Docs built: ${EXAMPLES.length} example pages + gallery + live embed → docs/`)

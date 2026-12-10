@@ -4,7 +4,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Stock price with the SDK · Robinhood Chain Examples</title>
-    <meta name="description" content="hoodchain basics" />
+    <meta name="description" content="Stock price with the SDK: hoodchain basics. A runnable Robinhood Chain example from the robinhood-chain-examples gallery." />
+    <link rel="canonical" href="https://nirholas.github.io/robinhood-chain-examples/examples/02-stock-price-sdk/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Robinhood Chain Examples" />
+    <meta property="og:title" content="Stock price with the SDK · Robinhood Chain Examples" />
+    <meta property="og:description" content="Stock price with the SDK: hoodchain basics. A runnable Robinhood Chain example from the robinhood-chain-examples gallery." />
+    <meta property="og:url" content="https://nirholas.github.io/robinhood-chain-examples/examples/02-stock-price-sdk/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Stock price with the SDK · Robinhood Chain Examples" />
+    <meta name="twitter:description" content="Stock price with the SDK: hoodchain basics. A runnable Robinhood Chain example from the robinhood-chain-examples gallery." />
     <link rel="stylesheet" href="../style.css" />
     <link rel="stylesheet" href="../hljs-theme.css" />
   </head>
@@ -22,7 +31,7 @@ handling, and typed errors, so you never hand-maintain an address table.</p>
 covers all 95 Stock Tokens instead of a hard-coded handful.</p>
 <h2>Prerequisites</h2>
 <ul>
-<li>Node ≥ 20. Reads only — no wallet, no key, no funds.</li>
+<li>Node <code>^22.20.0 || &gt;=24.5.0</code>. Reads only, no wallet, no key, no funds.</li>
 <li><code>hoodchain</code> is not on npm yet. Until it is, install the local sibling build:<pre><code class="hljs language-bash">npm install                       <span class="hljs-comment"># installs viem</span>
 npm install ../../../robinhood-chain-sdk   <span class="hljs-comment"># the hoodchain build (or: npm i hoodchain once published)</span>
 </code></pre>When both repos are extracted as siblings, the path is <code>../robinhood-chain-sdk</code>.</li>

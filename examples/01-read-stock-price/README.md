@@ -11,7 +11,7 @@ every Stock Token has a live Chainlink `latestRoundData()` feed.
 
 ## Prerequisites
 
-- Node ≥ 20. No wallet, no key, no funds — public RPC reads only.
+- Node `^22.20.0 || >=24.5.0`. No wallet, no key, no funds, public RPC reads only.
 
 ## Run
 

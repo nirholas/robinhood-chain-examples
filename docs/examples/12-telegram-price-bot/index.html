@@ -4,7 +4,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Telegram price bot · Robinhood Chain Examples</title>
-    <meta name="description" content="grammY + hoodchain" />
+    <meta name="description" content="Telegram price bot: grammY + hoodchain. A runnable Robinhood Chain example from the robinhood-chain-examples gallery." />
+    <link rel="canonical" href="https://nirholas.github.io/robinhood-chain-examples/examples/12-telegram-price-bot/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Robinhood Chain Examples" />
+    <meta property="og:title" content="Telegram price bot · Robinhood Chain Examples" />
+    <meta property="og:description" content="Telegram price bot: grammY + hoodchain. A runnable Robinhood Chain example from the robinhood-chain-examples gallery." />
+    <meta property="og:url" content="https://nirholas.github.io/robinhood-chain-examples/examples/12-telegram-price-bot/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Telegram price bot · Robinhood Chain Examples" />
+    <meta name="twitter:description" content="Telegram price bot: grammY + hoodchain. A runnable Robinhood Chain example from the robinhood-chain-examples gallery." />
     <link rel="stylesheet" href="../style.css" />
     <link rel="stylesheet" href="../hljs-theme.css" />
   </head>
@@ -23,7 +32,7 @@ chain work, and the read surface (<code>getQuote</code>, <code>getRecentLaunches
 one used by examples 02 and 05.</p>
 <h2>Prerequisites</h2>
 <ul>
-<li>Node ≥ 20.</li>
+<li>Node <code>^22.20.0 || &gt;=24.5.0</code>.</li>
 <li>A Telegram bot token from <a href="https://t.me/BotFather">@BotFather</a> (<code>/newbot</code>,
 free, instant).</li>
 </ul>
@@ -48,7 +57,7 @@ up to that boundary (SDK reads, grammY wiring, the failure path) is real and
 tested. Owner: run the command above with a <code>@BotFather</code> token to go live.</p>
 </blockquote>
 <h2>Deploy for free</h2>
-<p>Any Node ≥ 20 host works — set <code>TELEGRAM_BOT_TOKEN</code> as an environment
+<p>Any Node <code>^22.20.0 || &gt;=24.5.0</code> host works, set <code>TELEGRAM_BOT_TOKEN</code> as an environment
 variable and run <code>npm start</code>. No inbound port needed (long-polling), which is
 why this fits comfortably inside every major free tier.</p>
 <hr>

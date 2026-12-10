@@ -4,7 +4,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Swap a token · Robinhood Chain Examples</title>
-    <meta name="description" content="Uniswap v3 quote + execute" />
+    <meta name="description" content="Swap a token: Uniswap v3 quote + execute. A runnable Robinhood Chain example from the robinhood-chain-examples gallery." />
+    <link rel="canonical" href="https://nirholas.github.io/robinhood-chain-examples/examples/04-swap-memecoin/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Robinhood Chain Examples" />
+    <meta property="og:title" content="Swap a token · Robinhood Chain Examples" />
+    <meta property="og:description" content="Swap a token: Uniswap v3 quote + execute. A runnable Robinhood Chain example from the robinhood-chain-examples gallery." />
+    <meta property="og:url" content="https://nirholas.github.io/robinhood-chain-examples/examples/04-swap-memecoin/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Swap a token · Robinhood Chain Examples" />
+    <meta name="twitter:description" content="Swap a token: Uniswap v3 quote + execute. A runnable Robinhood Chain example from the robinhood-chain-examples gallery." />
     <link rel="stylesheet" href="../style.css" />
     <link rel="stylesheet" href="../hljs-theme.css" />
   </head>
@@ -26,7 +35,7 @@ SDK transparently handles the testnet router flavor (classic <code>SwapRouter</c
 struct deadline) vs. mainnet&#39;s <code>SwapRouter02</code> (deadline via <code>multicall</code>).</p>
 <h2>Prerequisites</h2>
 <ul>
-<li>Node ≥ 20 for the quote.</li>
+<li>Node <code>^22.20.0 || &gt;=24.5.0</code> for the quote.</li>
 <li>To execute: a testnet key in <code>ROBINHOOD_CHAIN_PRIVATE_KEY</code> funded with testnet
 ETH from the <a href="https://faucet.testnet.chain.robinhood.com/">faucet</a>.</li>
 </ul>

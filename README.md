@@ -1,42 +1,58 @@
-# Robinhood Chain Examples
+# robinhood-chain-examples: runnable examples for Robinhood Chain
 
 <!-- three.ws:badges -->
 [![GitHub stars](https://img.shields.io/github/stars/nirholas/robinhood-chain-examples?style=flat&logo=github)](https://github.com/nirholas/robinhood-chain-examples/stargazers) [![Last commit](https://img.shields.io/github/last-commit/nirholas/robinhood-chain-examples?style=flat)](https://github.com/nirholas/robinhood-chain-examples/commits) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat)](https://github.com/nirholas/robinhood-chain-examples/pulls) [![AI agent friendly](https://img.shields.io/badge/AI%20agents-AGENTS.md%20%2B%20llms.txt-6d5dfc?style=flat)](https://github.com/nirholas/robinhood-chain-examples/blob/HEAD/AGENTS.md)
 <!-- /three.ws:badges -->
 
 
-A collection of runnable example projects for **Robinhood Chain** — an
-Arbitrum Orbit L2 (chain ID `4663`, testnet `46630`) that hosts Robinhood's
-tokenized Stock Tokens, a Chainlink price-feed registry, USDG, and two native
-memecoin launchpads (NOXA and The Odyssey).
+**robinhood-chain-examples is a collection of 14 numbered example projects for Robinhood Chain (an Arbitrum Orbit L2, chain ID `4663`, testnet `46630`): 10 are runnable Node, browser and React projects, and 4 are placeholder notes for packages that have since shipped.**
 
-Every example is a small, self-contained project you can `npm install` and
-run in under a minute. They start from a raw `viem` read with no SDK and
-build up to a live dashboard, a Telegram bot, and a paper-trading strategy
-loop — showing exactly what the
-[`hoodchain`](https://github.com/nirholas/robinhood-chain-sdk) SDK does for
-you at each step.
+Robinhood Chain hosts Robinhood's tokenized Stock Tokens, a Chainlink price-feed registry,
+USDG, and two native memecoin launchpads (NOXA and The Odyssey). Every runnable example
+is small and self-contained: `npm install` it and run it. They start from a raw `viem`
+read with no SDK and build up to a live dashboard, a Telegram bot, and a paper-trading
+strategy loop, showing what the [`hoodchain`](https://github.com/nirholas/robinhood-chain-sdk)
+SDK does for you at each step.
 
-**Browse the gallery:** [nirholas.github.io/robinhood-chain-examples](https://nirholas.github.io/robinhood-chain-examples/)
-— example 07's live price page is embedded and running right on the landing
-page, and every README below is rendered with syntax highlighting.
+**Browse the gallery:** [nirholas.github.io/robinhood-chain-examples](https://nirholas.github.io/robinhood-chain-examples/).
+Example 07's live price page is embedded and running on the landing page, and every
+example README is rendered with syntax highlighting.
+
+## Quickstart
+
+```bash
+git clone https://github.com/nirholas/robinhood-chain-examples
+cd robinhood-chain-examples/examples/02-stock-price-sdk
+npm install
+node index.js AAPL TSLA NVDA
+```
+
+Example 02 is the whole idea in a few lines (reads only, no wallet or key):
+
+```js
+import { createHoodClient, getQuote } from 'hoodchain'
+
+const hood = createHoodClient() // mainnet 4663, public RPC, multicall batching on
+const q = await getQuote(hood, 'AAPL')
+console.log(q.priceUsd, q.feed, q.ageSeconds)
+```
 
 ## Prerequisites
 
-- **Node.js ≥ 20** for every example (all use native ESM and, where relevant,
+- **Node.js `^22.20.0 || >=24.5.0`** (the `engines` range) for every example (all use native ESM and, where relevant,
   the built-in `WebSocket`/`fetch`).
 - **No wallet, key, or funds** for examples 01, 02, 03, 05, 06, 07, 08, 12,
-  and 14 — they are read-only (or paper-trading, no real funds) against the
+  and 14, they are read-only (or paper-trading, no real funds) against the
   public Robinhood Chain RPC.
 - Example 04's swap **quote** is also read-only; **executing** needs a funded
   testnet key (see [Environment variables](#environment-variables)).
 - The [`hoodchain`](https://github.com/nirholas/robinhood-chain-sdk) SDK is
-  on npm as `hoodchain`. Examples pin `^0.1.0` in their `package.json` — a
+  on npm as `hoodchain`. Examples pin `^0.1.0` in their `package.json`, a
   plain `npm install` resolves it. If you're developing against an unreleased
   local SDK build instead, see [Installing `hoodchain`](#installing-hoodchain).
-- Examples 09, 10, 11, and 13 are **not built** — they depend on sibling
-  packages (`hood-api`, `hood402`, `hood-mcp`, `hood-launcher`) that haven't
-  shipped yet. Each has a README explaining exactly what's missing.
+- Examples 09, 10, 11, and 13 are **not written yet**. The packages they would use
+  (`hood-api`, `hood402`, `hood-mcp`, `hood-launcher`) are now published on npm; each
+  of those folders holds a README that says what the example will do.
 
 ## Installing `hoodchain`
 
@@ -65,44 +81,44 @@ checked out as siblings under a common parent directory.
 | Read one price, zero dependencies | `viem` only | Example 01 |
 | Read prices / portfolios in a Node script | `hoodchain` | Examples 02, 03 |
 | Ship a static page with live prices | raw client-side RPC, no build step | Example 07 |
-| Build a React app | `hoodchain` + a local hook (`hoodkit` not shipped yet) | Example 08 |
+| Build a React app | `hoodchain` + a local hook (`hoodkit` is on npm, example 08 predates it) | Example 08 |
 | Trade or launch on-chain | `hoodchain`'s `swap` / `launchpads` modules | Examples 04, 05, 14 |
 | Run a chat bot | `hoodchain` + [grammY](https://grammy.dev) | Example 12 |
-| Charge or pay for an API call | `hood402` (not shipped yet) | Examples 09, 10 |
-| Give an LLM agent chain tools | `hood-mcp` (not shipped yet) | Example 11 |
+| Charge or pay for an API call | `hood402` (on npm, no example written yet) | Examples 09, 10 |
+| Give an LLM agent chain tools | `hood-mcp` (on npm, no example written yet) | Example 11 |
 
 ## Examples
 
 | # | Example | What it demonstrates | Difficulty | Run |
 |---|---------|----------------------|------------|-----|
-| 01 | [`read-stock-price`](examples/01-read-stock-price) | Read one Stock Token's Chainlink price feed with `viem` only — no SDK, addresses spelled out by hand. | Beginner | `cd examples/01-read-stock-price && npm install && npm start` |
+| 01 | [`read-stock-price`](examples/01-read-stock-price) | Read one Stock Token's Chainlink price feed with `viem` only, no SDK, addresses spelled out by hand. | Beginner | `cd examples/01-read-stock-price && npm install && npm start` |
 | 02 | [`stock-price-sdk`](examples/02-stock-price-sdk) | The same read in three lines using `hoodchain`'s bundled 95-token registry and typed errors. | Beginner | `cd examples/02-stock-price-sdk && npm install && npm start` |
-| 03 | [`portfolio-valuation`](examples/03-portfolio-valuation) | Multiplier-correct portfolio valuation — the ERC-8056 `uiMultiplier()` math generic trackers get wrong, swept across all 95 tokens in one multicall. | Intermediate | `cd examples/03-portfolio-valuation && npm install && npm start` |
-| 04 | [`swap-memecoin`](examples/04-swap-memecoin) | Quote (and, with a funded key, execute) a Uniswap v3 swap on testnet — the same code path swaps mainnet memecoins. | Intermediate | `cd examples/04-swap-memecoin && npm install && npm start` |
+| 03 | [`portfolio-valuation`](examples/03-portfolio-valuation) | Multiplier-correct portfolio valuation, the ERC-8056 `uiMultiplier()` math generic trackers get wrong, swept across all 95 tokens in one multicall. | Intermediate | `cd examples/03-portfolio-valuation && npm install && npm start` |
+| 04 | [`swap-memecoin`](examples/04-swap-memecoin) | Quote (and, with a funded key, execute) a Uniswap v3 swap on testnet, the same code path swaps mainnet memecoins. | Intermediate | `cd examples/04-swap-memecoin && npm install && npm start` |
 | 05 | [`watch-launches`](examples/05-watch-launches) | Stream NOXA and The Odyssey launchpad activity into one `Launch` shape. | Intermediate | `cd examples/05-watch-launches && npm install && npm start` |
-| 06 | [`firehose`](examples/06-firehose) | Decode the raw Arbitrum Nitro sequencer feed into typed transactions ~100–300ms before RPC sees them. | Advanced | `cd examples/06-firehose && npm install && npm start` |
+| 06 | [`firehose`](examples/06-firehose) | Decode the raw Arbitrum Nitro sequencer feed into typed transactions ~100-300ms before RPC sees them. | Advanced | `cd examples/06-firehose && npm install && npm start` |
 | 07 | [`live-price-webpage`](examples/07-live-price-webpage) | A dependency-free `index.html` showing live prices for 11 Stock Tokens via client-side JSON-RPC. | Beginner | `cd examples/07-live-price-webpage && npm install && npm start` |
 | 08 | [`portfolio-dashboard`](examples/08-portfolio-dashboard) | A Vite + React dashboard wrapping example 03's logic in a polling hook with designed loading/empty/error states. | Intermediate | `cd examples/08-portfolio-dashboard && npm install && npm run dev` |
-| 09 | [`x402-paid-api-call`](examples/09-x402-paid-api-call) | *Not built* — client paying a `hood-api` endpoint via `hood402`. | Advanced | Blocked on `hood-api`, `hood402` |
-| 10 | [`x402-sell-your-api`](examples/10-x402-sell-your-api) | *Not built* — a paid endpoint using `hood402` middleware. | Advanced | Blocked on `hood402` |
-| 11 | [`mcp-agent-session`](examples/11-mcp-agent-session) | *Not built* — a scripted MCP client driving `hood-mcp` tools. | Advanced | Blocked on `hood-mcp` |
-| 12 | [`telegram-price-bot`](examples/12-telegram-price-bot) | A grammY Telegram bot: `/price AAPL`, `/trending` — deployable on any free tier. | Intermediate | `cd examples/12-telegram-price-bot && npm install && TELEGRAM_BOT_TOKEN=... npm start` |
-| 13 | [`launch-a-coin-testnet`](examples/13-launch-a-coin-testnet) | *Not built* — launching a token via `hood-launcher`'s direct rail. | Advanced | Blocked on `hood-launcher` |
-| 14 | [`agent-paper-trader`](examples/14-agent-paper-trader) | A minimal momentum strategy loop polling real prices, simulating fills against a virtual USDG balance — no real funds. | Intermediate | `cd examples/14-agent-paper-trader && npm install && npm start` |
+| 09 | [`x402-paid-api-call`](examples/09-x402-paid-api-call) | *Not written yet*: a client paying a paid endpoint. | Advanced | Planned, uses `hood402` |
+| 10 | [`x402-sell-your-api`](examples/10-x402-sell-your-api) | *Not written yet*: a paid endpoint using `hood402` middleware. | Advanced | Planned, uses `hood402` |
+| 11 | [`mcp-agent-session`](examples/11-mcp-agent-session) | *Not written yet*: a scripted MCP client driving `hood-mcp` tools. | Advanced | Planned, uses `hood-mcp` |
+| 12 | [`telegram-price-bot`](examples/12-telegram-price-bot) | A grammY Telegram bot: `/price AAPL`, `/trending`, deployable on any free tier. | Intermediate | `cd examples/12-telegram-price-bot && npm install && TELEGRAM_BOT_TOKEN=... npm start` |
+| 13 | [`launch-a-coin-testnet`](examples/13-launch-a-coin-testnet) | *Not written yet*: launching a token via `hood-launcher`'s direct rail. | Advanced | Planned, uses `hood-launcher` |
+| 14 | [`agent-paper-trader`](examples/14-agent-paper-trader) | A minimal momentum strategy loop polling real prices, simulating fills against a virtual USDG balance, no real funds. | Intermediate | `cd examples/14-agent-paper-trader && npm install && npm start` |
 
 Each example folder has its own `README.md` with a full walkthrough, real
-captured output, and the specific concept it's teaching — start with the
+captured output, and the specific concept it's teaching, start with the
 table above, then open the linked README for the one you want to run.
 
 ## Environment variables
 
 | Variable | Used by | Required? |
 |----------|---------|-----------|
-| `ROBINHOOD_CHAIN_PRIVATE_KEY` | [`04-swap-memecoin`](examples/04-swap-memecoin) | Only to execute a swap (`--execute` flag). Must be a testnet key funded from the [testnet faucet](https://faucet.testnet.chain.robinhood.com/). Without it, the example prints a quote and exits — it never fabricates a transaction. |
+| `ROBINHOOD_CHAIN_PRIVATE_KEY` | [`04-swap-memecoin`](examples/04-swap-memecoin) | Only to execute a swap (`--execute` flag). Must be a testnet key funded from the [testnet faucet](https://faucet.testnet.chain.robinhood.com/). Without it, the example prints a quote and exits, it never fabricates a transaction. |
 | `TELEGRAM_BOT_TOKEN` | [`12-telegram-price-bot`](examples/12-telegram-price-bot) | Required to start the bot. Get one free from [@BotFather](https://t.me/BotFather). Without it, the example exits with a helpful message. |
 | `PORT` | [`07-live-price-webpage`](examples/07-live-price-webpage) | Optional. Overrides the default port (`8007`) for the convenience static server (`serve.js`). |
 
-No example reads a `.env` file or requires an API key beyond the two above —
+No example reads a `.env` file or requires an API key beyond the two above:
 every read goes straight to the public Robinhood Chain RPC
 (`https://rpc.mainnet.chain.robinhood.com`) or the public sequencer feed
 (`wss://feed.mainnet.chain.robinhood.com`).
@@ -120,11 +136,11 @@ robinhood-chain-examples/
 │   ├── 06-firehose/               raw sequencer feed decoder
 │   ├── 07-live-price-webpage/     zero-dependency static price page
 │   ├── 08-portfolio-dashboard/    Vite + React dashboard
-│   ├── 09-x402-paid-api-call/     gap note — blocked on hood-api/hood402
-│   ├── 10-x402-sell-your-api/     gap note — blocked on hood402
-│   ├── 11-mcp-agent-session/      gap note — blocked on hood-mcp
+│   ├── 09-x402-paid-api-call/     placeholder note (not written)
+│   ├── 10-x402-sell-your-api/     placeholder note (not written)
+│   ├── 11-mcp-agent-session/      placeholder note (not written)
 │   ├── 12-telegram-price-bot/     grammY bot
-│   ├── 13-launch-a-coin-testnet/  gap note — blocked on hood-launcher
+│   ├── 13-launch-a-coin-testnet/  placeholder note (not written)
 │   └── 14-agent-paper-trader/     paper-trading strategy loop
 ├── docs/                          static gallery site (GitHub Pages, generated)
 ├── tools/build-docs.mjs           docs generator (marked + highlight.js)
@@ -132,7 +148,7 @@ robinhood-chain-examples/
 └── README.md
 ```
 
-`docs/` is generated, not hand-written — see [Docs site](#docs-site) below.
+`docs/` is generated, not hand-written, see [Docs site](#docs-site) below.
 
 ## Docs site
 
@@ -146,45 +162,73 @@ npm run docs:build
 ```
 
 **One-time GitHub Pages setup:** repo Settings → Pages → Deploy from a branch
-→ `main` / `/docs`. No GitHub Actions — this campaign doesn't use them; run
+→ `main` / `/docs`. No GitHub Actions, this campaign doesn't use them; run
 `npm run docs:build` locally and commit the output whenever an example or its
 README changes.
 
 ## SDK feedback (from building every example)
 
-Notes for whoever builds the next wave of Robinhood Chain packages, captured
-while wiring these 14 examples against `hoodchain`:
+Notes captured while wiring the runnable examples against `hoodchain`, updated 2026-12-10
+against what is now on npm:
 
-- **`hoodchain` itself is solid.** Every example that could be built (01–08,
-  12, 14) worked first-try against the real registry, real feeds, and real
-  testnet pools — no workarounds needed. `getPortfolio`'s single-multicall
-  sweep and the typed error classes (`UnknownSymbolError`, `StaleFeedError`,
-  …) made the "designed error state" requirement trivial to satisfy honestly.
-- **The biggest gap is `hoodkit` (React hooks).** Example 08 had to hand-roll
-  a `useHoodPortfolio` polling hook because `hoodkit` doesn't exist yet. It's
-  shaped so a real `hoodkit` export slots in as a one-line import swap — but
-  every future React example will hit this same wall until it ships.
-- **`hood402` blocks two examples outright** (09, 10) and is the natural next
-  build: `hoodchain`'s own `usdg.ts` already documents that USDG has no
-  EIP-2612 `permit`, so `hood402`'s approval flow needs an on-chain `approve`
-  step baked in from day one, not bolted on later.
-- **`hood-mcp` and `hood-launcher`** are single-purpose wraps of
-  `getQuote`/`getPortfolio`/`getRecentLaunches` and the launchpad factory
-  addresses already in `hoodchain`'s `launchpads.ts` — both are thin once
-  `hoodchain` is the foundation, no new chain research required.
-- **Testnet faucet remains the one real blocker for live execution.** Example
-  04's swap quote and example 13's future launch both work end-to-end except
-  for the final funded transaction — the public faucet's Turnstile + Google
-  Sign-In gate (documented in `prompts/robinhood-chain/_shared.md`) is a
-  human-in-the-browser step no agent can complete non-interactively.
+- **`hoodchain` itself is solid.** Every example that could be built (01-08, 12, 14)
+  worked first-try against the real registry, real feeds, and real testnet pools.
+  `getPortfolio`'s single-multicall sweep and the typed error classes
+  (`UnknownSymbolError`, `StaleFeedError`, and others) made the designed error states
+  straightforward.
+- **Example 08 hand-rolls its React hook.** It was written before `hoodkit` shipped, and
+  `useHoodPortfolio` is shaped so a `hoodkit` export can replace it with a one-line
+  import swap. `hoodkit` 0.1.1 is on npm.
+- **Packages for the four unwritten examples are on npm:** `hood402` 0.1.1 (x402 over
+  USDG on Robinhood Chain), `hood-mcp` 0.1.1, `hood-api` 0.1.1 (its paid endpoints settle
+  USDC on Base, not USDG) and `hood-launcher` 0.1.0. Their examples (09, 10, 11, 13)
+  are the open work in this repo. `hoodchain`'s `usdg.ts` documents that USDG has no
+  EIP-2612 `permit`, which is why an x402 flow on USDG needs an on-chain `approve` step.
+- **The testnet faucet gates live execution.** Example 04's swap quote works end to end
+  except for the final funded transaction: the public faucet's Turnstile and Google
+  sign-in step needs a human in a browser.
+
+## FAQ
+
+### What is robinhood-chain-examples?
+
+A repository of 14 numbered example folders under `examples/` plus a generated gallery site in `docs/`. Ten examples are runnable (01 to 08, 12, 14); 09, 10, 11 and 13 are placeholder notes. Each runnable folder has its own `package.json` and `README.md`.
+
+### Which Robinhood Chain network do the examples use?
+
+Mainnet (chain ID 4663) through the public RPC `https://rpc.mainnet.chain.robinhood.com`, and the sequencer feed `wss://feed.mainnet.chain.robinhood.com` for example 06. Example 04 executes swaps on testnet (46630) and only quotes without a key.
+
+### Do I need a wallet, a key or an API key?
+
+Not for examples 01, 02, 03, 05, 06, 07, 08, 12 and 14, which are read-only or paper trading. Example 04 needs `ROBINHOOD_CHAIN_PRIVATE_KEY` (a funded testnet key) only with `--execute`. Example 12 needs `TELEGRAM_BOT_TOKEN`. No example reads a `.env` file.
+
+### Where do I start?
+
+Example 01 reads one Stock Token's Chainlink price with `viem` only. Example 02 does the same in three lines with `hoodchain`. Example 03 values a portfolio with the ERC-8056 `uiMultiplier()` applied.
+
+### Do the examples use the `hoodchain` SDK?
+
+Every runnable example except 01 and 07 does, pinned `^0.1.0` from npm. Example 01 uses only `viem`, and example 07 is one `index.html` that calls JSON-RPC directly.
+
+### Which Node version do I need?
+
+`^22.20.0 || >=24.5.0`, the `engines` range in every example's `package.json`.
+
+### Why are examples 09, 10, 11 and 13 empty?
+
+They were written as notes while their packages did not exist. `hood402`, `hood-mcp`, `hood-api` and `hood-launcher` are on npm now, but the examples have not been written. Each folder's README states what the example will do.
+
+### How is the gallery site built?
+
+`npm install` then `npm run docs:build` runs `tools/build-docs.mjs`, which renders each example README with `marked` and `highlight.js` into `docs/`. There are no GitHub Actions: rebuild locally and commit `docs/`.
 
 ## Learn more
 
-- [`hoodchain` SDK](https://github.com/nirholas/robinhood-chain-sdk) — the
+- [`hoodchain` SDK](https://github.com/nirholas/robinhood-chain-sdk), the
   TypeScript SDK these examples build on (Stock Token registry, Chainlink
   quotes, portfolio math, Uniswap v3 swaps, launchpad watchers, sequencer
   firehose).
-- [three.ws](https://three.ws) — built by [nirholas](https://x.com/nichxbt).
+- [three.ws](https://three.ws), built by [nirholas](https://x.com/nichxbt).
 
 ## License
 

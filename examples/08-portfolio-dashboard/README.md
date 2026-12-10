@@ -10,7 +10,7 @@ card grid per holding.
 
 ## Prerequisites
 
-- Node ≥ 20. Reads only — no wallet, no key.
+- Node `^22.20.0 || >=24.5.0`. Reads only, no wallet, no key.
 
 ## Run
 

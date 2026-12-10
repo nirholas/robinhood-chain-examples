@@ -13,7 +13,7 @@ address filter.
 
 ## Prerequisites
 
-- Node ≥ 20 (uses the built-in `WebSocket`; on older Node the SDK falls back to
+- Node `^22.20.0 || >=24.5.0` (uses the built-in `WebSocket`; on older Node the SDK falls back to
   the `ws` peer dependency, which this example installs).
 
 ## Run

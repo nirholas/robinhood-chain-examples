@@ -11,7 +11,7 @@ one used by examples 02 and 05.
 
 ## Prerequisites
 
-- Node ≥ 20.
+- Node `^22.20.0 || >=24.5.0`.
 - A Telegram bot token from [@BotFather](https://t.me/BotFather) (`/newbot`,
   free, instant).
 
@@ -50,7 +50,7 @@ registry size 95
 
 ## Deploy for free
 
-Any Node ≥ 20 host works — set `TELEGRAM_BOT_TOKEN` as an environment
+Any Node `^22.20.0 || >=24.5.0` host works, set `TELEGRAM_BOT_TOKEN` as an environment
 variable and run `npm start`. No inbound port needed (long-polling), which is
 why this fits comfortably inside every major free tier.
 

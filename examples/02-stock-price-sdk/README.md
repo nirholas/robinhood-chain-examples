@@ -10,7 +10,7 @@ covers all 95 Stock Tokens instead of a hard-coded handful.
 
 ## Prerequisites
 
-- Node ≥ 20. Reads only — no wallet, no key, no funds.
+- Node `^22.20.0 || >=24.5.0`. Reads only, no wallet, no key, no funds.
 - `hoodchain` is not on npm yet. Until it is, install the local sibling build:
   ```bash
   npm install                       # installs viem
