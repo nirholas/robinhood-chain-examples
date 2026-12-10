@@ -10,7 +10,7 @@
     "docs:build": "node tools/build-docs.mjs"
   },
   "engines": {
-    "node": ">=20"
+    "node": "^22.20.0 || >=24.5.0"
   },
   "devDependencies": {
     "highlight.js": "^11.11.1",
