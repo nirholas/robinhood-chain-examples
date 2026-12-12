@@ -14,9 +14,9 @@
     "node": "^22.20.0 || >=24.5.0"
   },
   "dependencies": {
-    "hoodchain": "^0.1.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
+    "hoodchain": "^0.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "viem": "^2.55.0"
   },
   "devDependencies": {
