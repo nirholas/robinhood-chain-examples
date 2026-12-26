@@ -18,7 +18,7 @@
   },
   "devDependencies": {
     "highlight.js": "^11.13.0",
-    "marked": "^18.4.2",
+    "marked": "^18.4.4",
     "marked-highlight": "^2.2.4"
   }
 }
